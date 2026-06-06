@@ -1,0 +1,133 @@
+import { defineField, defineType } from 'sanity'
+
+// Singleton: configuración general del sitio (logo, contacto, hero, SEO).
+export const siteSettings = defineType({
+  name: 'siteSettings',
+  title: 'Configuración del sitio',
+  type: 'document',
+  groups: [
+    { name: 'marca', title: 'Marca' },
+    { name: 'hero', title: 'Portada (Hero)' },
+    { name: 'contacto', title: 'Contacto' },
+    { name: 'seo', title: 'SEO' },
+  ],
+  fields: [
+    defineField({
+      name: 'nombre',
+      title: 'Nombre de la marca',
+      type: 'string',
+      group: 'marca',
+      initialValue: 'Farfalla Dreams',
+      validation: (r) => r.required(),
+    }),
+    defineField({
+      name: 'tagline',
+      title: 'Frase / Tagline',
+      description: 'Una frase corta que describe la marca. Aparece bajo el nombre.',
+      type: 'string',
+      group: 'marca',
+    }),
+    defineField({
+      name: 'logo',
+      title: 'Logo',
+      description: 'Logo de la marca (preferible PNG con fondo transparente).',
+      type: 'image',
+      group: 'marca',
+      options: { hotspot: true },
+    }),
+    defineField({
+      name: 'heroImagen',
+      title: 'Imagen principal de la portada',
+      description: 'La imagen grande que se ve al entrar al sitio. Usa una foto vertical u horizontal de alta calidad.',
+      type: 'image',
+      group: 'hero',
+      options: { hotspot: true },
+      fields: [
+        defineField({
+          name: 'alt',
+          title: 'Texto alternativo (accesibilidad)',
+          type: 'string',
+          description: 'Describe brevemente la imagen. Importante para Google y lectores de pantalla.',
+        }),
+      ],
+    }),
+    defineField({
+      name: 'heroTitulo',
+      title: 'Título de la portada',
+      type: 'string',
+      group: 'hero',
+      initialValue: 'Joyería que se vuelve memoria',
+    }),
+    defineField({
+      name: 'heroSubtitulo',
+      title: 'Subtítulo de la portada',
+      type: 'text',
+      rows: 2,
+      group: 'hero',
+    }),
+    defineField({
+      name: 'heroBoton',
+      title: 'Texto del botón de la portada',
+      type: 'string',
+      group: 'hero',
+      initialValue: 'Ver colecciones',
+    }),
+    defineField({
+      name: 'whatsapp',
+      title: 'Número de WhatsApp',
+      description: 'Solo números, con código de país. Ejemplo: 521 seguido del número (México). Sin espacios ni signos.',
+      type: 'string',
+      group: 'contacto',
+    }),
+    defineField({
+      name: 'instagram',
+      title: 'Usuario de Instagram',
+      description: 'Solo el nombre de usuario, sin la @. Ejemplo: farfalladreams',
+      type: 'string',
+      group: 'contacto',
+    }),
+    defineField({
+      name: 'facebook',
+      title: 'URL de Facebook',
+      type: 'url',
+      group: 'contacto',
+    }),
+    defineField({
+      name: 'email',
+      title: 'Correo de contacto',
+      type: 'string',
+      group: 'contacto',
+    }),
+    defineField({
+      name: 'ciudad',
+      title: 'Ciudad / Ubicación',
+      type: 'string',
+      group: 'contacto',
+    }),
+    defineField({
+      name: 'seoTitulo',
+      title: 'Título para buscadores (SEO)',
+      description: 'Lo que aparece en la pestaña del navegador y en Google. Máx. ~60 caracteres.',
+      type: 'string',
+      group: 'seo',
+    }),
+    defineField({
+      name: 'seoDescripcion',
+      title: 'Descripción para buscadores',
+      description: 'Texto que aparece bajo el título en Google. Máx. ~160 caracteres.',
+      type: 'text',
+      rows: 3,
+      group: 'seo',
+    }),
+    defineField({
+      name: 'seoImagen',
+      title: 'Imagen para compartir',
+      description: 'Imagen que se muestra al compartir el sitio en WhatsApp, Facebook, etc.',
+      type: 'image',
+      group: 'seo',
+    }),
+  ],
+  preview: {
+    prepare: () => ({ title: 'Configuración del sitio' }),
+  },
+})

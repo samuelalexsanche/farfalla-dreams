@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   TOKENS DE MARCA — Farfalla Dreams
+   Cambia la paleta aquí y se actualiza todo el sitio.
+   ============================================================ */
+:root {
+  --color-carbon: #14110f; /* casi negro, fondos oscuros */
+  --color-ink: #2a2521; /* texto principal sobre claro */
+  --color-bone: #f6f1ea; /* blanco hueso, fondo claro */
+  --color-cream: #efe7da; /* crema, secciones alternas */
+  --color-gold: #b89b5e; /* acento champagne / oro mate */
+  --color-gold-soft: #d8c69a; /* oro suave para hovers */
+  --color-muted: #8b8178; /* texto secundario */
+  --color-line: #ddd3c6; /* líneas y bordes sutiles */
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-bone);
+    color: var(--color-ink);
+    font-family: var(--font-body), sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--color-gold);
+    color: var(--color-bone);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display), serif;
+    font-weight: 300;
+  }
+}
+
+@layer components {
+  /* Etiqueta pequeña con tracking generoso, estilo editorial */
+  .eyebrow {
+    @apply font-sans text-[0.7rem] uppercase tracking-luxe text-gold;
+  }
+
+  /* Contenedor editorial con buen aire lateral */
+  .container-editorial {
+    @apply mx-auto w-full max-w-editorial px-6 md:px-10 lg:px-16;
+  }
+
+  /* Subrayado animado para enlaces */
+  .link-underline {
+    @apply relative inline-block;
+  }
+  .link-underline::after {
+    content: '';
+    @apply absolute -bottom-0.5 left-0 h-px w-0 bg-current transition-all duration-500 ease-silk;
+  }
+  .link-underline:hover::after {
+    @apply w-full;
+  }
+}
+
+/* Grano sutil para dar atmósfera (opcional, muy ligero) */
+.grain::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  z-index: 1;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Respeta a quien prefiere menos movimiento */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
